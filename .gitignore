@@ -1,0 +1,16 @@
+# secrets and local deployment state
+.env
+*.env
+demo-passwords*.txt
+app/state*.json
+app/web/config*.js
+
+# generated
+__pycache__/
+app/test-results.md
+.ruff_cache/
+app/test-s3-results.md
+app/screenshots/*.zip
+
+# editor
+.vscode/

@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "sales"
+    ],
+    "title": "Client Onboarding Checklist",
+    "access_group": "sales"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "all-staff"
+    ],
+    "title": "Company Profile and Branches",
+    "access_group": "all-staff"
+  }
+}

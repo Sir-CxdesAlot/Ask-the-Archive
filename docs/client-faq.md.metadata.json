@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "public"
+    ],
+    "title": "Client FAQ",
+    "access_group": "public"
+  }
+}

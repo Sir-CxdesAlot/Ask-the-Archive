@@ -1,0 +1,36 @@
+{
+  "note": "The API adds 'public' to every logged-in user's groups. Requests with no token search 'public' only.",
+  "users": {
+    "visitor (logged out)": [
+      "public"
+    ],
+    "trainee.tomas": [
+      "all-staff"
+    ],
+    "ops.olivia": [
+      "all-staff",
+      "operations"
+    ],
+    "sales.sam": [
+      "all-staff",
+      "sales"
+    ],
+    "hr.helena": [
+      "all-staff",
+      "hr"
+    ],
+    "ceo.chris": [
+      "all-staff",
+      "operations",
+      "sales",
+      "hr",
+      "executive"
+    ],
+    "bank.betty": [
+      "client-kalahari-bank"
+    ],
+    "clinic.carl": [
+      "client-erongo-clinic"
+    ]
+  }
+}

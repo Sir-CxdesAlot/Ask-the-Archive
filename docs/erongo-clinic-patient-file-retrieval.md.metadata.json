@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "client-erongo-clinic"
+    ],
+    "title": "Erongo Coast Clinic - Patient File Retrieval Rules",
+    "access_group": "client-erongo-clinic"
+  }
+}

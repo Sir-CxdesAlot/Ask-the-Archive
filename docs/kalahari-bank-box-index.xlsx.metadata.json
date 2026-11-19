@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "client-kalahari-bank"
+    ],
+    "title": "Kalahari Bank - Box and File Index",
+    "access_group": "client-kalahari-bank"
+  }
+}

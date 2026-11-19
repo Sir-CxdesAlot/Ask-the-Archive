@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "operations"
+    ],
+    "title": "Secure Destruction Procedure and Certificate",
+    "access_group": "operations"
+  }
+}

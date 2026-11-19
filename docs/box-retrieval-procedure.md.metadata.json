@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "operations"
+    ],
+    "title": "Box and File Retrieval Procedure",
+    "access_group": "operations"
+  }
+}

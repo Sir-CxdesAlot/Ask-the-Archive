@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "client-erongo-clinic"
+    ],
+    "title": "Erongo Coast Clinic - Box Inventory",
+    "access_group": "client-erongo-clinic"
+  }
+}

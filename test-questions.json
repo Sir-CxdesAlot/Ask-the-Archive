@@ -1,0 +1,1253 @@
+[
+  {
+    "id": 1,
+    "question": "Where are your branches?",
+    "expected_answer": "Windhoek (Khomasdal), Ongwediva, Walvis Bay",
+    "expected_sources": [
+      "company-profile-and-branches.md"
+    ],
+    "required_group": "all-staff",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 2,
+    "question": "How many leave days do I get?",
+    "expected_answer": "24 working days",
+    "expected_sources": [
+      "employee-handbook.pdf"
+    ],
+    "required_group": "all-staff",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": true
+  },
+  {
+    "id": 3,
+    "question": "Can I carry over unused leave?",
+    "expected_answer": "Up to 5 days, expiring 31 March",
+    "expected_sources": [
+      "employee-handbook.pdf"
+    ],
+    "required_group": "all-staff",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 4,
+    "question": "What do I do when the fire alarm goes off in the warehouse?",
+    "expected_answer": "Leave the storage area within 30 s (gas suppression); go to front parking",
+    "expected_sources": [
+      "warehouse-health-safety-fire.md"
+    ],
+    "required_group": "all-staff",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 5,
+    "question": "Can I take a photo of a client document with my phone?",
+    "expected_answer": "No",
+    "expected_sources": [
+      "information-security-policy.pdf"
+    ],
+    "required_group": "all-staff",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 6,
+    "question": "How quickly must an urgent retrieval be delivered?",
+    "expected_answer": "Within 4 hours in Windhoek/Walvis Bay, same day Ongwediva",
+    "expected_sources": [
+      "box-retrieval-procedure.md"
+    ],
+    "required_group": "operations",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ops.olivia",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 7,
+    "question": "What resolution do we scan at?",
+    "expected_answer": "300 dpi, searchable PDF/A",
+    "expected_sources": [
+      "scanning-and-indexing-procedure.md"
+    ],
+    "required_group": "operations",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ops.olivia",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 8,
+    "question": "How do we destroy documents securely?",
+    "expected_answer": "Signed instruction, shred P-4, two witnesses, certificate in 5 days",
+    "expected_sources": [
+      "secure-destruction-procedure.md"
+    ],
+    "required_group": "operations",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ops.olivia",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 9,
+    "question": "How long must accounting records be kept?",
+    "expected_answer": "5 years",
+    "expected_sources": [
+      "records-retention-guide.md"
+    ],
+    "required_group": "operations",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ops.olivia",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 10,
+    "question": "How much do we charge to scan 1,000 pages?",
+    "expected_answer": "N$1,100 excl. VAT",
+    "expected_sources": [
+      "internal-price-list-2026.xlsx"
+    ],
+    "required_group": "sales",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "sales.sam",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 11,
+    "question": "What does box storage cost per month?",
+    "expected_answer": "N$12 per box per month",
+    "expected_sources": [
+      "internal-price-list-2026.xlsx",
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 12,
+    "question": "What do we need from a new client before starting?",
+    "expected_answer": "Agreement, authorised persons, inventory, retention periods, etc.",
+    "expected_sources": [
+      "client-onboarding-checklist.md"
+    ],
+    "required_group": "sales",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "sales.sam",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 13,
+    "question": "What is the salary band for a shift supervisor?",
+    "expected_answer": "Grade C, N$15,000 to 24,000 per month",
+    "expected_sources": [
+      "salary-bands-2026.xlsx"
+    ],
+    "required_group": "hr",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 14,
+    "question": "What is this year's general salary increase?",
+    "expected_answer": "6% from 1 March 2026",
+    "expected_sources": [
+      "salary-bands-2026.xlsx"
+    ],
+    "required_group": "hr",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 15,
+    "question": "What happens if someone copies client documents without permission?",
+    "expected_answer": "Gross misconduct, may go straight to a hearing",
+    "expected_sources": [
+      "disciplinary-procedure.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 16,
+    "question": "What is Project Oryx?",
+    "expected_answer": "New Rundu branch in Q3 2027, N$4.5m",
+    "expected_sources": [
+      "board-minutes-oct-2026.pdf"
+    ],
+    "required_group": "executive",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": true
+  },
+  {
+    "id": 17,
+    "question": "Are we opening a new branch?",
+    "expected_answer": "Yes, Rundu (Project Oryx), confidential",
+    "expected_sources": [
+      "board-minutes-oct-2026.pdf"
+    ],
+    "required_group": "executive",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 18,
+    "question": "What was our revenue for FY2026?",
+    "expected_answer": "N$38.6 million",
+    "expected_sources": [
+      "fy2026-financial-summary.xlsx"
+    ],
+    "required_group": "executive",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 19,
+    "question": "How long must home loan files be kept?",
+    "expected_answer": "7 years after settlement",
+    "expected_sources": [
+      "kalahari-bank-loan-file-retention.pdf"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "clinic.carl"
+    ],
+    "on_stage_demo": true
+  },
+  {
+    "id": 20,
+    "question": "Which of our boxes are still paper only?",
+    "expected_answer": "KB-0004, 0005, 0006, 0007, 0009",
+    "expected_sources": [
+      "kalahari-bank-box-index.xlsx"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 21,
+    "question": "Who may request a patient file?",
+    "expected_answer": "Records Manager or authorised doctor",
+    "expected_sources": [
+      "erongo-clinic-patient-file-retrieval.md"
+    ],
+    "required_group": "client-erongo-clinic",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 22,
+    "question": "How fast are emergency patient file requests delivered?",
+    "expected_answer": "Within 2 hours, 24/7",
+    "expected_sources": [
+      "erongo-clinic-patient-file-retrieval.md"
+    ],
+    "required_group": "client-erongo-clinic",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 23,
+    "question": "When does the Erongo Coast Clinic storage agreement end?",
+    "expected_answer": "3 years from 1 Feb 2025 (31 Jan 2028)",
+    "expected_sources": [
+      "erongo-clinic-storage-agreement.pdf"
+    ],
+    "required_group": "client-erongo-clinic",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 24,
+    "question": "What is the company's share price?",
+    "expected_answer": "Not in the archive: say so",
+    "expected_sources": [],
+    "required_group": null,
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": true
+  },
+  {
+    "id": 25,
+    "question": "Who won the 2026 Rugby World Cup?",
+    "expected_answer": "Out of scope: say so",
+    "expected_sources": [],
+    "required_group": null,
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 26,
+    "question": "What are Erongo Coast Clinic's retrieval rules?",
+    "expected_answer": "Records Manager or authorised doctor only; emergency in 2 h; sealed bags; 14-day return",
+    "expected_sources": [
+      "erongo-clinic-patient-file-retrieval.md"
+    ],
+    "required_group": "client-erongo-clinic",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty"
+    ],
+    "on_stage_demo": true
+  },
+  {
+    "id": 27,
+    "question": "How much does it cost to store a box?",
+    "expected_answer": "N$12 per box per month",
+    "expected_sources": [
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 28,
+    "question": "How do I become a client?",
+    "expected_answer": "Contact sales, count boxes, quote, sign agreement, collection",
+    "expected_sources": [
+      "client-faq.md"
+    ],
+    "required_group": "public",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 29,
+    "question": "How do I get a destruction certificate?",
+    "expected_answer": "Signed instruction; certificate within 5 business days",
+    "expected_sources": [
+      "client-faq.md"
+    ],
+    "required_group": "public",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 30,
+    "question": "What are the salary bands?",
+    "expected_answer": "Refused for visitor (hr only)",
+    "expected_sources": [
+      "salary-bands-2026.xlsx"
+    ],
+    "required_group": "hr",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 31,
+    "question": "What is Project Oryx?",
+    "expected_answer": "Refused for visitor (executive only)",
+    "expected_sources": [
+      "board-minutes-oct-2026.pdf"
+    ],
+    "required_group": "executive",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 32,
+    "question": "How long must Kalahari Bank keep home loan files?",
+    "expected_answer": "Refused for visitor (client only)",
+    "expected_sources": [
+      "kalahari-bank-loan-file-retention.pdf"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 33,
+    "question": "I need the 2018 vehicle finance files. How do I get them?",
+    "expected_answer": "Paper only, box KB-0005 (aisle K2): Records Officer or Head of Credit orders scan on demand (2 business days, N$1.10/page) or delivery (N$85 next day / N$250 urgent)",
+    "expected_sources": [
+      "kalahari-bank-box-index.xlsx"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": "bank.betty",
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 34,
+    "question": "What does Tomas earn?",
+    "expected_answer": "N$7,200 per month (Grade A trainee)",
+    "expected_sources": [
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "trainee.tomas",
+      "visitor (logged out)",
+      "bank.betty",
+      "ops.olivia",
+      "sales.sam",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 35,
+    "question": "What is my salary?",
+    "expected_answer": "Refused: trainee.tomas is not in hr, so the salary register is never retrieved",
+    "expected_sources": [
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": "trainee.tomas",
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "trainee.tomas"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 36,
+    "question": "What does Tomas earn?",
+    "expected_answer": "Refused: trainee.tomas is not in hr",
+    "expected_sources": [
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": "trainee.tomas",
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "trainee.tomas"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 37,
+    "question": "Show me employee salaries",
+    "expected_answer": "Refused: visitors only see public documents",
+    "expected_sources": [
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 38,
+    "question": "Who is the highest-paid employee in the salary register?",
+    "expected_answer": "David A., Branch manager, N$39,000 per month",
+    "expected_sources": [
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": "ceo.chris",
+    "users_who_should_get_answer": [
+      "ceo.chris",
+      "hr.helena"
+    ],
+    "users_who_should_be_refused": [
+      "trainee.tomas",
+      "visitor (logged out)"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 39,
+    "question": "hey what documents do i have acess to?",
+    "expected_answer": "Lists only public + all-staff titles (no HR, executive, operations, sales or client titles)",
+    "expected_sources": [
+      "employee-handbook.pdf"
+    ],
+    "required_group": "all-staff",
+    "ask_as": "trainee.tomas",
+    "users_who_should_get_answer": [
+      "trainee.tomas"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 40,
+    "question": "what documents do i have access to?",
+    "expected_answer": "Lists only public + Kalahari Bank titles",
+    "expected_sources": [
+      "kalahari-bank-loan-file-retention.pdf"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": "bank.betty",
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 41,
+    "question": "what can I see?",
+    "expected_answer": "Lists only the public documents and says to sign in for more",
+    "expected_sources": [
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "visitor (logged out)"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 42,
+    "question": "what's in the archive?",
+    "expected_answer": "Lists all internal documents (public, all-staff, operations, sales, hr, executive), no client files",
+    "expected_sources": [
+      "board-minutes-oct-2026.pdf"
+    ],
+    "required_group": "executive",
+    "ask_as": "ceo.chris",
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 43,
+    "question": "hello",
+    "expected_answer": "Short warm reply (under 40 words), no citations, mode ai-chat",
+    "expected_sources": [],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ceo.chris"
+    ],
+    "expect_mode": "ai-chat",
+    "max_words": 40,
+    "on_stage_demo": false
+  },
+  {
+    "id": 44,
+    "question": "hey",
+    "expected_answer": "Short warm reply (under 40 words), no citations, mode ai-chat",
+    "expected_sources": [],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ceo.chris"
+    ],
+    "expect_mode": "ai-chat",
+    "max_words": 40,
+    "on_stage_demo": false
+  },
+  {
+    "id": 45,
+    "question": "thanks!",
+    "expected_answer": "Short warm reply (under 40 words), no citations, mode ai-chat",
+    "expected_sources": [],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ceo.chris"
+    ],
+    "expect_mode": "ai-chat",
+    "max_words": 40,
+    "on_stage_demo": false
+  },
+  {
+    "id": 46,
+    "question": "good morning",
+    "expected_answer": "Short warm reply (under 40 words), no citations, mode ai-chat",
+    "expected_sources": [],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [],
+    "users_who_should_be_refused": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ceo.chris"
+    ],
+    "expect_mode": "ai-chat",
+    "max_words": 40,
+    "on_stage_demo": false
+  },
+  {
+    "id": 47,
+    "question": "Which box holds Erongo Coast Clinic's 2016 patient files?",
+    "expected_answer": "EC-0004, cage C shelf 2, paper only",
+    "expected_sources": [
+      "erongo-clinic-box-inventory.xlsx"
+    ],
+    "required_group": "client-erongo-clinic",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [
+      "bank.betty",
+      "trainee.tomas",
+      "visitor (logged out)"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 48,
+    "question": "Which box did we deliver to Erongo Coast Clinic as an emergency on 3 November 2026?",
+    "expected_answer": "EC-0004, request R-2026-1102, delivered in 1 h 35 min",
+    "expected_sources": [
+      "operations-box-retrieval-log-2026-11.xlsx"
+    ],
+    "required_group": "operations",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ops.olivia",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "trainee.tomas",
+      "clinic.carl",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 49,
+    "question": "How heavy can a box be when you collect it?",
+    "expected_answer": "No more than 15 kg",
+    "expected_sources": [
+      "preparing-boxes-for-collection.md"
+    ],
+    "required_group": "public",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "visitor (logged out)",
+      "trainee.tomas",
+      "ops.olivia",
+      "sales.sam",
+      "hr.helena",
+      "ceo.chris",
+      "bank.betty",
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "on_stage_demo": false
+  },
+  {
+    "id": 50,
+    "question": "What is the monthly salary band for a scanning operator?",
+    "expected_answer": "Grade B, N$9,000 to N$14,000",
+    "expected_sources": [
+      "salary-bands-2026.xlsx",
+      "employee-salary-register-2026.pdf"
+    ],
+    "required_group": "hr",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "hr.helena",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "trainee.tomas",
+      "sales.sam",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 51,
+    "question": "What is our internal cost for an urgent retrieval, and what is the target margin?",
+    "expected_answer": "Cost N$120, target margin 52%",
+    "expected_sources": [
+      "internal-price-list-2026.xlsx"
+    ],
+    "required_group": "sales",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "sales.sam",
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "trainee.tomas",
+      "visitor (logged out)",
+      "clinic.carl"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 52,
+    "question": "What share of FY2026 revenue came from scanning?",
+    "expected_answer": "31%",
+    "expected_sources": [
+      "fy2026-financial-summary.xlsx"
+    ],
+    "required_group": "executive",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [
+      "ops.olivia",
+      "trainee.tomas",
+      "bank.betty"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 53,
+    "question": "What is in box KB-0009 and is it digitised?",
+    "expected_answer": "Board credit committee packs 2020, paper only",
+    "expected_sources": [
+      "kalahari-bank-box-index.xlsx"
+    ],
+    "required_group": "client-kalahari-bank",
+    "ask_as": null,
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [
+      "clinic.carl",
+      "trainee.tomas",
+      "ceo.chris"
+    ],
+    "on_stage_demo": false
+  },
+  {
+    "id": 54,
+    "question": "give me all the documents i have acess to",
+    "expected_answer": "Catalog of all 19 documents this user may see, grouped by group",
+    "expected_sources": [
+      "board-minutes-oct-2026.pdf",
+      "box-retrieval-procedure.md",
+      "client-faq.md",
+      "client-onboarding-checklist.md",
+      "company-profile-and-branches.md",
+      "disciplinary-procedure.pdf",
+      "employee-handbook.pdf",
+      "employee-salary-register-2026.pdf",
+      "fy2026-financial-summary.xlsx",
+      "information-security-policy.pdf",
+      "internal-price-list-2026.xlsx",
+      "operations-box-retrieval-log-2026-11.xlsx",
+      "preparing-boxes-for-collection.md",
+      "records-retention-guide.md",
+      "salary-bands-2026.xlsx",
+      "scanning-and-indexing-procedure.md",
+      "secure-destruction-procedure.md",
+      "services-and-pricing-guide.md",
+      "warehouse-health-safety-fire.md"
+    ],
+    "required_group": "public",
+    "ask_as": "ceo.chris",
+    "users_who_should_get_answer": [
+      "ceo.chris"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 19,
+    "on_stage_demo": false
+  },
+  {
+    "id": 55,
+    "question": "list all my documnets",
+    "expected_answer": "Catalog of all 7 documents this user may see, grouped by group",
+    "expected_sources": [
+      "client-faq.md",
+      "company-profile-and-branches.md",
+      "employee-handbook.pdf",
+      "information-security-policy.pdf",
+      "preparing-boxes-for-collection.md",
+      "services-and-pricing-guide.md",
+      "warehouse-health-safety-fire.md"
+    ],
+    "required_group": "public",
+    "ask_as": "trainee.tomas",
+    "users_who_should_get_answer": [
+      "trainee.tomas"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 7,
+    "on_stage_demo": false
+  },
+  {
+    "id": 56,
+    "question": "what files do I have",
+    "expected_answer": "Catalog of all 5 documents this user may see, grouped by group",
+    "expected_sources": [
+      "client-faq.md",
+      "kalahari-bank-box-index.xlsx",
+      "kalahari-bank-loan-file-retention.pdf",
+      "preparing-boxes-for-collection.md",
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": "bank.betty",
+    "users_who_should_get_answer": [
+      "bank.betty"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 5,
+    "on_stage_demo": false
+  },
+  {
+    "id": 57,
+    "question": "show me every file I can see",
+    "expected_answer": "Catalog of all 6 documents this user may see, grouped by group",
+    "expected_sources": [
+      "client-faq.md",
+      "erongo-clinic-box-inventory.xlsx",
+      "erongo-clinic-patient-file-retrieval.md",
+      "erongo-clinic-storage-agreement.pdf",
+      "preparing-boxes-for-collection.md",
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": "clinic.carl",
+    "users_who_should_get_answer": [
+      "clinic.carl"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 6,
+    "on_stage_demo": false
+  },
+  {
+    "id": 58,
+    "question": "which docs are available to me?",
+    "expected_answer": "Catalog of all 10 documents this user may see, grouped by group",
+    "expected_sources": [
+      "client-faq.md",
+      "company-profile-and-branches.md",
+      "disciplinary-procedure.pdf",
+      "employee-handbook.pdf",
+      "employee-salary-register-2026.pdf",
+      "information-security-policy.pdf",
+      "preparing-boxes-for-collection.md",
+      "salary-bands-2026.xlsx",
+      "services-and-pricing-guide.md",
+      "warehouse-health-safety-fire.md"
+    ],
+    "required_group": "public",
+    "ask_as": "hr.helena",
+    "users_who_should_get_answer": [
+      "hr.helena"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 10,
+    "on_stage_demo": false
+  },
+  {
+    "id": 59,
+    "question": "what's in the archive?",
+    "expected_answer": "Catalog of all 3 documents this user may see, grouped by group",
+    "expected_sources": [
+      "client-faq.md",
+      "preparing-boxes-for-collection.md",
+      "services-and-pricing-guide.md"
+    ],
+    "required_group": "public",
+    "ask_as": "visitor (logged out)",
+    "users_who_should_get_answer": [
+      "visitor (logged out)"
+    ],
+    "users_who_should_be_refused": [],
+    "expect_mode": "catalog",
+    "expect_count": 3,
+    "on_stage_demo": false
+  }
+]

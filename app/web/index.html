@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Archive</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root {
+  --bg: #0d0303; --panel: #140707; --panel-2: #1a0909; --rose: #e8a5a5; --red: #e23c4e;
+  --ink: #f1e6e6; --muted: #a89292; --line: rgba(255,255,255,.06); --amber: #e8c38f;
+}
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0; overflow: hidden; color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse 60% 55% at 55% 50%, #5c0b0b 0%, #4a0808 30%, rgba(74,8,8,.35) 60%, transparent 80%), var(--bg);
+  background-attachment: fixed;
+}
+
+/* brand */
+.logo { display: block; width: auto; filter: drop-shadow(0 0 10px rgba(226,60,78,.45)) }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden }
+.brand .logo { height: 30px; flex: 0 0 auto }
+.brand > div { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap }
+.brand h1 { margin: 0; font: 400 19px/1.15 Georgia, "Times New Roman", serif; letter-spacing: .01em }
+.brand small { color: var(--muted); font-size: 11px; letter-spacing: .06em }
+.wordmark { margin: 0; font: 400 26px/1.2 Georgia, "Times New Roman", serif }
+
+/* shell */
+main { display: flex; width: 100vw; height: 100vh }
+aside {
+  flex: 0 0 auto; width: 260px; display: flex; flex-direction: column; gap: 10px; padding: 14px 10px; overflow: hidden;
+  background: var(--panel); border-right: 1px solid var(--line); transition: width .2s ease, padding .2s ease;
+}
+.wrap { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) }
+.wrap.withdoc { grid-template-columns: minmax(0,1fr) 6px var(--docw, 42vw) }
+
+/* sidebar */
+aside h2 { margin: 4px; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); white-space: nowrap }
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 2px 0 4px }
+.ibtn {
+  flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; color: var(--muted);
+  background: none; border: 0; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s;
+}
+.ibtn:hover { background: rgba(255,255,255,.05); color: var(--ink) }
+.ibtn:focus-visible, .newchat:focus-visible, .chat-item:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px }
+.ibtn svg, .newchat svg { width: 19px; height: 19px; flex: 0 0 auto }
+.newchat {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; overflow: hidden; white-space: nowrap;
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--panel-2); cursor: pointer;
+  border: 1px solid rgba(232,165,165,.22); border-radius: 10px; transition: background .2s, border-color .2s;
+}
+.newchat:hover { background: #220c0c; border-color: rgba(232,165,165,.45) }
+.side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; overflow-x: hidden }
+#chats { display: flex; flex-direction: column; gap: 1px; margin-bottom: 14px }
+.chat-item {
+  display: block; width: 100%; padding: 7px 10px; text-align: left; font: inherit; font-size: 13px; color: var(--ink);
+  background: none; border: 0; border-radius: 8px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .2s;
+}
+.chat-item:hover { background: rgba(255,255,255,.04) }
+.chat-item.active { background: rgba(226,60,78,.14) }
+.chats-empty { margin: 2px 10px; color: var(--muted); font-size: 12.5px }
+
+#users { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line) }
+#users h2 { margin: 4px 8px 6px }
+.more-t {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 14px 0 4px; padding: 4px 8px;
+  font: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--muted);
+  background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.more-t:hover { color: var(--ink) }
+.more-t:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px }
+.more-t svg { width: 12px; height: 12px; transition: transform .2s }
+.more-t[aria-expanded="true"] svg { transform: rotate(180deg) }
+.more { display: flex; flex-direction: column; gap: 2px }
+.more[hidden] { display: none }
+.user {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 6px 8px; text-align: left;
+  font: inherit; color: var(--ink); background: transparent; cursor: pointer;
+  border: 0; border-left: 2px solid transparent; border-radius: 8px; transition: background .2s;
+}
+.user:hover { background: rgba(255,255,255,.035) }
+.user:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px }
+.user.active { background: rgba(226,60,78,.12); border-left-color: var(--red); border-radius: 2px 8px 8px 2px }
+.user b { flex: 1; min-width: 0; font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.user small { flex: 0 0 auto; max-width: 44%; color: var(--muted); font-size: 10.5px; text-align: right; line-height: 1.25 }
+.av {
+  display: grid; place-items: center; border-radius: 50%; font-weight: 600; text-transform: uppercase;
+  color: #1a0606; background: var(--c, #a89292);
+}
+.user .av { flex: 0 0 28px; width: 28px; height: 28px; font-size: 12.5px }
+
+/* collapsed icon rail */
+.rail { display: none; flex-direction: column; align-items: center; gap: 8px }
+.rail .av { width: 32px; height: 32px; margin-top: auto; font-size: 13px; border: 0; cursor: pointer }
+.rail .av:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px }
+body.sb-collapsed aside { width: 64px; padding: 14px 8px; align-items: center }
+body.sb-collapsed .side-top { flex-direction: column; padding: 0 }
+body.sb-collapsed .brand > div, body.sb-collapsed .newchat span, body.sb-collapsed .side-scroll { display: none }
+body.sb-collapsed .newchat { width: 40px; height: 40px; padding: 0; justify-content: center }
+body.sb-collapsed .rail { display: flex; flex: 1 }
+.scrim { display: none }
+
+/* chat */
+.chat { display: flex; flex-direction: column; min-height: 0; overflow: hidden }
+.who { padding: 8px 18px; font-size: 13px; color: var(--muted); text-align: center }
+.who b { color: var(--ink); font-weight: 500 }
+.msgs { flex: 1; overflow: auto; padding: 18px max(24px, calc((100% - 860px) / 2)); scroll-behavior: smooth }
+.empty { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; text-align: center }
+.chat.fresh .empty { display: flex }
+.chat.fresh .msgs { display: none }
+.empty .logo { height: 72px; filter: drop-shadow(0 0 18px rgba(226,60,78,.5)) }
+.empty p { margin: 0; color: var(--muted); font-size: 14px }
+.turn { display: flex; flex-direction: column; margin-bottom: 26px }
+.q {
+  align-self: flex-end; max-width: 70%; margin-bottom: 12px; padding: 7px 15px; font-size: 14.5px; overflow-wrap: anywhere;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
+}
+.a { align-self: flex-start; max-width: 100%; padding: 0 2px; font-size: 16px; overflow-wrap: anywhere; animation: rise .25s ease-out }
+.a.nf { color: var(--amber) }
+.a p { margin: 0 0 10px }
+.a p:last-of-type { margin-bottom: 0 }
+.a ul, .a ol { margin: 6px 0; padding-left: 22px }
+.a li { margin: 3px 0 }
+.a strong { color: #fff }
+.meta { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: var(--muted); font-size: 12px; letter-spacing: .04em }
+.meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--rose) }
+.badge {
+  display: inline-block; margin-bottom: 10px; padding: 3px 12px; font-size: 13px; color: var(--amber);
+  border: 1px solid rgba(232,195,143,.35); border-radius: 999px;
+}
+.cites { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px }
+.cite {
+  padding: 0; font: inherit; font-size: 14px; color: var(--rose); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(232,165,165,.5);
+}
+.cite:hover, .cite:focus-visible { color: #f6c9c9; text-decoration-color: var(--rose); outline: none }
+sup.ref { margin-left: 1px; font-size: .72em; font-weight: 600; color: var(--rose); cursor: pointer }
+sup.ref:hover { text-decoration: underline }
+.ft {
+  display: inline-block; margin-left: 6px; padding: 0 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
+  line-height: 16px; vertical-align: 1px; text-decoration: none; border: 1px solid currentColor; border-radius: 4px;
+}
+.ft-pdf { color: #f08a8a }
+.ft-xlsx { color: #8fd8a0 }
+.ft-md { color: #a9b8d8 }
+
+.typing { display: inline-flex; gap: 6px; padding: 4px 2px }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); animation: blink 1.2s infinite ease-in-out }
+.typing span:nth-child(2) { animation-delay: .15s }
+.typing span:nth-child(3) { animation-delay: .3s }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0) } 40% { opacity: 1; transform: translateY(-3px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes slidein { from { opacity: 0; transform: translateX(40px) } to { opacity: 1; transform: none } }
+
+form {
+  position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; width: min(760px, calc(100% - 24px));
+  margin: 0 auto 14px; padding: 6px 6px 6px 20px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
+}
+form:focus-within { border-color: rgba(232,165,165,.4) }
+input[type=text] { flex: 1; min-width: 0; padding: 10px 0; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 0; outline: none }
+input[type=text]::placeholder { color: var(--muted) }
+button.send {
+  flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; color: #2a0a0a; background: var(--rose);
+  border: 0; border-radius: 50%; cursor: pointer; transition: filter .2s, transform .1s;
+}
+button.send svg { width: 18px; height: 18px }
+button.send:hover { filter: brightness(1.08) }
+button.send:active { transform: translateY(1px) }
+button.send:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+
+/* source panel */
+.dochandle { display: none; cursor: col-resize; touch-action: none; border-left: 1px solid var(--line); transition: background .15s }
+.wrap.withdoc .dochandle { display: block }
+.dochandle:hover, body.resizing .dochandle { background: rgba(226,60,78,.55) }
+body.resizing { user-select: none; cursor: col-resize }
+body.resizing iframe { pointer-events: none }
+.doc { display: none; min-width: 0; padding: 16px 20px; overflow: auto; background: var(--panel) }
+.wrap.withdoc .doc { display: block; animation: slidein .3s ease-out }
+.doc .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--muted); font-size: 14px }
+.doc .bar .cite { padding: 2px 12px; text-decoration: none; border: 1px solid rgba(232,165,165,.4); border-radius: 999px }
+.doc h1, .doc h2, .doc h3 { margin: 14px 0 8px; font-weight: 500; line-height: 1.25 }
+.doc h1 { font-size: 22px }
+.doc a { color: var(--rose) }
+.doc table { width: 100%; margin: 10px 0; font-size: 15px; border-collapse: collapse }
+.doc td, .doc th { padding: 6px 10px; text-align: left; border: 1px solid rgba(255,255,255,.08) }
+.doc th { background: var(--panel-2) }
+.doc tr:nth-child(even) td { background: rgba(255,255,255,.015) }
+.doc hr { border: 0; border-top: 1px solid var(--line) }
+.doc em { color: var(--muted) }
+.doc code, .doc pre { padding: 1px 5px; background: rgba(0,0,0,.35); border-radius: 6px }
+.pill { display: inline-block; padding: 0 9px; font-size: 12.5px; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px }
+.pdfwrap { padding: 8px; background: #080202; border: 1px solid var(--line); border-radius: 12px }
+.pdfwrap iframe { display: block; width: 100%; height: 72vh; background: #080202; border: 0; border-radius: 8px }
+.sheet { max-width: 100%; overflow-x: auto }
+.sheet table { width: auto; min-width: 100%; table-layout: auto; font-size: 14px }
+.sheet td { white-space: nowrap; vertical-align: top }
+.sheet td.wrapcol { min-width: 220px; white-space: normal }
+.sheet tr.hdr td { font-weight: 600; color: #fff; background: var(--panel-2) }
+.sheet td.note { padding-left: 2px; white-space: normal; color: var(--ink); border-color: transparent; background: transparent !important }
+.sheet td.note.title { font-family: Georgia, serif; font-size: 17px }
+
+::-webkit-scrollbar { width: 10px; height: 10px }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 10px }
+::-webkit-scrollbar-track { background: transparent }
+
+@media (max-width: 800px) {
+  main { padding-left: 64px }
+  aside { position: fixed; z-index: 20; left: 0; top: 0; bottom: 0; box-shadow: 0 10px 40px rgba(0,0,0,.6) }
+  body:not(.sb-collapsed) .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,.45) }
+  .wrap.withdoc { grid-template-columns: 1fr }
+  .wrap.withdoc .dochandle { display: none }
+  .msgs { padding: 14px 4px }
+  .q { max-width: 90% }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
+</style>
+</head>
+<body>
+<main>
+  <aside id="side" aria-label="Sidebar">
+    <div class="side-top">
+      <div class="brand"><img class="logo" src="logo-mark.png" alt="" width="30" height="30"><div><h1>Ask the Archive</h1><small>The Document Warehouse</small></div></div>
+      <button type="button" class="ibtn" id="sbT" aria-expanded="true" aria-controls="side" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button>
+    </div>
+    <button type="button" class="newchat" id="newChat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>New chat</span></button>
+    <div class="side-scroll">
+      <h2>Recent chats</h2><div id="chats"></div>
+      <div id="users"></div>
+    </div>
+    <div class="rail"><button type="button" class="av" id="railAv" aria-label="Show users"></button></div>
+  </aside>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <div class="wrap" id="wrap">
+    <section class="chat fresh" id="chat">
+      <div class="who" id="who"></div>
+      <div class="empty" id="empty"><img class="logo" src="logo-mark.png" alt="" height="72"><div class="wordmark">Ask the Archive</div><p>Answers only use documents you are allowed to see.</p></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form id="f"><input type="text" id="q" placeholder="Message Ask the Archive" autocomplete="off" aria-label="Your question"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+    </section>
+    <div class="dochandle" id="dh" role="separator" aria-orientation="vertical" aria-label="Resize source panel (double-click to reset)" title="Drag to resize · double-click to reset"></div>
+    <section class="doc" id="doc" aria-label="Source document"></section>
+  </div>
+</main>
+<script>
+const C = window.ARCHIVE_CONFIG;
+const NOT_FOUND_TEXT = "I couldn't find that in the documents you have access to.";
+const XLSX_LIB = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const GROUPS = {
+  "trainee.tomas": "all-staff", "ops.olivia": "all-staff, operations", "sales.sam": "all-staff, sales",
+  "hr.helena": "all-staff, hr", "ceo.chris": "all-staff, operations, sales, hr, executive",
+  "bank.betty": "Kalahari Bank client", "clinic.carl": "Erongo Coast Clinic client",
+};
+// Sidebar label and avatar colour per user ("" is the visitor).
+const ROLE = {
+  "trainee.tomas": ["Trainee", "#e8a5a5"], "ceo.chris": ["CEO", "#e8c38f"], "bank.betty": ["Kalahari Bank client", "#8fc9e8"],
+  "": ["Visitor", "#a89292"], "ops.olivia": ["Operations", "#b8a5e8"], "sales.sam": ["Sales", "#9fd8a8"],
+  "hr.helena": ["HR", "#e8a5d2"], "clinic.carl": ["Erongo Clinic client", "#8fe0d4"],
+};
+const DEMO = ["trainee.tomas", "ceo.chris", "bank.betty"];
+const MORE_ORDER = ["ops.olivia", "sales.sam", "hr.helena", "clinic.carl"];
+const AI_META = `<div class="meta"><i aria-hidden="true"></i>AI answer · Nova 2 Lite</div>`;
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const scrollDown = () => { $("msgs").scrollTop = $("msgs").scrollHeight; };
+const narrow = () => window.matchMedia("(max-width:800px)").matches;
+function store(fn, fallback = null) { try { return fn(); } catch (_) { return fallback; } }
+
+let current = null, idToken = null, moreOpen = false;
+
+/* ---------- users ---------- */
+
+function renderUsers() {
+  const visitor = {u: null, label: "visitor (logged out)"};
+  const all = C.users.map(u => ({u, label: u}));
+  const demo = DEMO.filter(u => C.users.includes(u)).map(u => all.find(x => x.u === u));
+  const rank = u => (MORE_ORDER.indexOf(u) + 1) || 99;
+  const more = [visitor].concat(all.filter(x => !DEMO.includes(x.u)).sort((a, b) => rank(a.u) - rank(b.u)));
+  const list = demo.concat(more);
+  const row = (x, i) => {
+    const [role, col] = ROLE[x.u || ""] || [GROUPS[x.u] || "", "#a89292"];
+    return `<button class="user ${x.u === current ? "active" : ""}" data-i="${i}" aria-pressed="${x.u === current}">`
+      + `<span class="av" style="--c:${col}" aria-hidden="true">${esc((x.u || "v")[0])}</span>`
+      + `<b>${esc(x.label)}</b><small>${esc(role)}</small></button>`;
+  };
+  $("users").innerHTML = `<h2>Demo users</h2>` + demo.map(row).join("")
+    + `<button type="button" class="more-t" id="moreT" aria-expanded="${moreOpen}" aria-controls="moreL">More users`
+    + `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`
+    + `<div class="more" id="moreL" ${moreOpen ? "" : "hidden"}>` + more.map((x, i) => row(x, i + demo.length)).join("") + `</div>`;
+  $("users").querySelectorAll("button.user").forEach(b => b.onclick = () => signIn(list[b.dataset.i].u));
+  $("moreT").onclick = () => {
+    moreOpen = !moreOpen;
+    $("moreT").setAttribute("aria-expanded", moreOpen);
+    $("moreL").hidden = !moreOpen;
+  };
+  const [role, col] = ROLE[current || ""] || ["", "#a89292"];
+  const rav = $("railAv");
+  rav.textContent = (current || "v")[0];
+  rav.style.setProperty("--c", col);
+  rav.title = `${current || "visitor"} · ${role}`;
+  rav.setAttribute("aria-label", `${rav.title}: show sidebar`);
+}
+
+async function signIn(u) {
+  stashActive();
+  activeChat = null;
+  current = u;
+  idToken = null;
+  $("msgs").innerHTML = "";
+  closeDoc();
+  showEmpty();
+  renderChats();
+  if (u) {
+    const r = await fetch(`https://cognito-idp.${C.region}.amazonaws.com/`, {
+      method: "POST",
+      headers: {"Content-Type": "application/x-amz-json-1.1", "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth"},
+      body: JSON.stringify({AuthFlow: "USER_PASSWORD_AUTH", ClientId: C.clientId, AuthParameters: {USERNAME: u, PASSWORD: C.demoPassword}}),
+    });
+    const j = await r.json();
+    if (!r.ok) { alertMsg("Sign-in failed: " + (j.message || r.status)); return; }
+    idToken = j.AuthenticationResult.IdToken;
+  }
+  $("who").innerHTML = u
+    ? `Signed in as <b>${esc(u)}</b> · groups: ${esc(GROUPS[u] || "")}`
+    : `<b>Visitor</b> (not signed in) · public documents only`;
+  renderUsers();
+  $("q").focus();
+}
+
+/* ---------- recent chats ---------- */
+// Kept in memory only, never localStorage: the demo laptop is shared between users.
+
+const CHATS = {};  // user ("" = visitor) -> [{id, title, history, frag}], newest first
+let activeChat = null, chatSeq = 0;
+const userChats = () => (CHATS[current || ""] ||= []);
+
+// Moving the live nodes (not their HTML) keeps citation click handlers working when a chat is reopened.
+function stashActive() {
+  if (!activeChat) return;
+  const frag = document.createDocumentFragment();
+  while ($("msgs").firstChild) frag.appendChild($("msgs").firstChild);
+  activeChat.frag = frag;
+}
+
+function renderChats() {
+  const list = userChats();
+  $("chats").innerHTML = list.length
+    ? list.map(c => `<button type="button" class="chat-item ${c === activeChat ? "active" : ""}" data-id="${c.id}" title="${esc(c.title)}"`
+        + `${c === activeChat ? ' aria-current="true"' : ""}>${esc(c.title)}</button>`).join("")
+    : `<p class="chats-empty">No chats yet</p>`;
+  $("chats").querySelectorAll(".chat-item").forEach(b => b.onclick = () => openChat(list.find(c => c.id == b.dataset.id)));
+}
+
+function openChat(c) {
+  if (!c || c === activeChat) return;
+  stashActive();
+  activeChat = c;
+  closeDoc();
+  $("msgs").replaceChildren(c.frag || "");
+  c.frag = null;
+  $("chat").classList.remove("fresh");
+  renderChats();
+  scrollDown();
+  autoCloseNarrow();
+}
+
+function newChat() {
+  stashActive();
+  activeChat = null;
+  $("msgs").innerHTML = "";
+  closeDoc();
+  showEmpty();
+  renderChats();
+  $("q").focus();
+  autoCloseNarrow();
+}
+
+function startChat(q) {
+  const title = q.length > 32 ? q.slice(0, 31).trimEnd() + "…" : q;
+  activeChat = {id: ++chatSeq, title, history: [], frag: null};
+  userChats().unshift(activeChat);
+  $("msgs").innerHTML = "";
+  renderChats();
+  return activeChat;
+}
+
+function showEmpty() { $("chat").classList.add("fresh"); }
+
+/* ---------- sidebar ---------- */
+
+function setSidebar(collapsed, save) {
+  document.body.classList.toggle("sb-collapsed", collapsed);
+  $("sbT").setAttribute("aria-expanded", !collapsed);
+  $("sbT").title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+  $("sbT").setAttribute("aria-label", $("sbT").title);
+  if (save) store(() => localStorage.setItem("ata.sidebar", collapsed ? "collapsed" : "open"));
+  setTimeout(() => window.dispatchEvent(new Event("resize")), 220);  // re-clamp the source panel
+}
+
+function autoCloseNarrow() { if (narrow()) setSidebar(true, false); }
+
+/* ---------- asking ---------- */
+
+function alertMsg(t) {
+  $("chat").classList.remove("fresh");
+  $("msgs").insertAdjacentHTML("beforeend", `<div class="turn"><div class="a nf">${esc(t)}</div></div>`);
+}
+
+function renderAnswer(a, j) {
+  const cites = Array.isArray(j.citations) ? j.citations : [];
+  if (!cites.length) {
+    const nf = j.answer === NOT_FOUND_TEXT;
+    a.className = nf ? "a nf" : "a";
+    a.innerHTML = (!nf && j.mode === "ai-chat" ? AI_META : "") + esc(j.answer).replace(/\n/g, "<br>");
+    return;
+  }
+  const byN = Object.fromEntries(cites.map(c => [c.n, c]));
+  const html = window.marked ? marked.parse(esc(j.answer)) : esc(j.answer).replace(/\n/g, "<br>");
+  a.innerHTML = html.replace(/\[(\d+)\]/g, (m, n) => byN[n]
+    ? `<sup class="ref" data-n="${n}" title="${esc(byN[n].title)}">[${n}]</sup>` + (j.mode === "catalog" ? ` ${ftBadge(byN[n].key)}` : "")
+    : "");
+  if (j.mode === "extractive" || j.mode === "keyword") {
+    a.insertAdjacentHTML("afterbegin", `<div class="badge">Sorry, I couldn't reach the AI. Here are the source passages.</div>`);
+  } else if (j.mode === "ai") {
+    a.insertAdjacentHTML("afterbegin", AI_META);
+  }
+  a.insertAdjacentHTML("beforeend", `<div class="cites">`
+    + cites.map(c => `<button class="cite" data-n="${c.n}">[${c.n}] ${esc(c.title)}${ftBadge(c.key)}</button>`).join("") + `</div>`);
+  a.querySelectorAll("[data-n]").forEach(el => el.onclick = () => openDoc(byN[el.dataset.n]));
+}
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("q").value = "";
+  const history = (activeChat || startChat(q)).history;  // follow-ups stay within this chat
+  $("chat").classList.remove("fresh");
+  const box = document.createElement("div");
+  box.className = "turn";
+  box.innerHTML = `<div class="q">${esc(q)}</div><div class="a" aria-label="Searching the archive"><span class="typing"><span></span><span></span><span></span></span></div>`;
+  $("msgs").appendChild(box);
+  scrollDown();
+  const a = box.querySelector(".a");
+  try {
+    const r = await fetch(C.apiUrl + (idToken ? "/ask" : "/public/ask"), {
+      method: "POST",
+      headers: Object.assign({"content-type": "application/json"}, idToken ? {Authorization: idToken} : {}),
+      body: JSON.stringify({question: q, history: history.slice(-3)}),
+    });
+    let j = {};
+    try { j = await r.json(); } catch (_) {}
+    if (!r.ok || typeof j.answer !== "string") {
+      throw new Error(typeof j.error === "string" ? j.error : "Sorry, something went wrong. Please try again.");
+    }
+    a.removeAttribute("aria-label");
+    history.push({q, a: j.answer});
+    if (history.length > 3) history.shift();
+    renderAnswer(a, j);
+  } catch (err) {
+    a.removeAttribute("aria-label");
+    a.className = "a nf";
+    // Network and CORS failures surface as TypeError: never show the raw browser text.
+    a.textContent = (err instanceof TypeError || !err.message)
+      ? "Sorry, I couldn't reach the archive service. Check your connection and try again."
+      : err.message;
+  } finally {
+    scrollDown();
+  }
+};
+
+/* ---------- source panel ---------- */
+
+function ftBadge(key) {
+  const ext = ((key || "").match(/\.(pdf|xlsx|md)$/i) || [])[1];
+  return ext ? `<span class="ft ft-${ext.toLowerCase()}">${ext.toUpperCase()}</span>` : "";
+}
+
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = ok;
+    s.onerror = fail;
+    document.head.appendChild(s);
+  });
+}
+
+async function openDoc(c) {
+  $("wrap").classList.add("withdoc");
+  $("doc").innerHTML = `<div class="bar"><span>Source · <span class="pill">${esc(c.group)}</span></span><button class="cite" id="x">Close</button></div><p>Loading…</p>`;
+  $("x").onclick = closeDoc;
+  const slot = $("doc").querySelector("p");
+  if (/\.pdf$/i.test(c.key || "")) {
+    slot.outerHTML = `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">Open PDF in a new tab</a></p>`
+      + `<div class="pdfwrap"><iframe src="${esc(c.url)}" title="${esc(c.title)}"></iframe></div>`;
+    return;
+  }
+  if (/\.xlsx$/i.test(c.key || "")) {
+    slot.outerHTML = `<p><a href="${esc(c.url)}" download>Download spreadsheet (.xlsx)</a></p><div class="sheet" id="sheet"><p>Loading…</p></div>`;
+    try {
+      if (!window.XLSX) await loadScript(XLSX_LIB);
+      const wb = XLSX.read(await (await fetch(c.url)).arrayBuffer(), {type: "array"});
+      $("sheet").innerHTML = wb.SheetNames.map(n => XLSX.utils.sheet_to_html(wb.Sheets[n], {header: "", footer: ""})).join("");
+      $("sheet").querySelectorAll("table").forEach(tidySheet);
+    } catch (_) {
+      $("sheet").innerHTML = `<p>Couldn't preview this spreadsheet here. Use the download link above.</p>`;
+    }
+    return;
+  }
+  const text = await (await fetch(c.url)).text();
+  slot.outerHTML = `<div>${window.marked ? marked.parse(esc(text)) : "<pre>" + esc(text) + "</pre>"}</div>`;
+}
+
+function closeDoc() { $("wrap").classList.remove("withdoc"); }
+
+// Single-cell rows (title, notes) span the table, the first multi-cell row is the header,
+// and columns with long text wrap while short ones stay on one line.
+function tidySheet(t) {
+  const rows = [...t.rows], ncol = Math.max(...rows.map(r => r.cells.length));
+  const filled = r => [...r.cells].filter(c => c.textContent.trim());
+  const longest = Array(ncol).fill(0);
+  let hdr = null;
+  rows.forEach(r => {
+    const f = filled(r);
+    if (f.length <= 1) {
+      if (!f.length) { r.remove(); return; }
+      const c = f[0];
+      [...r.cells].forEach(x => { if (x !== c) x.remove(); });
+      c.colSpan = ncol;
+      c.className = "note" + (r === rows[0] ? " title" : "");
+      return;
+    }
+    if (!hdr) { hdr = r; r.className = "hdr"; return; }
+    [...r.cells].forEach((c, i) => { longest[i] = Math.max(longest[i], c.textContent.trim().length); });
+  });
+  if (hdr) [...hdr.cells].forEach((c, i) => { longest[i] = Math.max(longest[i], Math.min(c.textContent.trim().length, 12)); });
+  rows.forEach(r => {
+    if (r.isConnected && (r === hdr || filled(r).length > 1)) {
+      [...r.cells].forEach((c, i) => { if (longest[i] > 28) c.classList.add("wrapcol"); });
+    }
+  });
+}
+
+/* ---------- resizable source panel ---------- */
+
+const DOCW_KEY = "ata.docw";
+const docDefault = () => Math.round(window.innerWidth * 0.42);
+const savedDocW = () => store(() => parseInt(localStorage.getItem(DOCW_KEY), 10));
+
+function setDocW(w) {
+  const vw = window.innerWidth;
+  const clamped = Math.max(320, Math.min(w, vw * 0.7, vw - $("side").offsetWidth - 320));
+  $("wrap").style.setProperty("--docw", Math.round(clamped) + "px");
+}
+
+function initDocResize() {
+  const h = $("dh");
+  setDocW(savedDocW() > 0 ? savedDocW() : docDefault());
+  h.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    h.setPointerCapture(e.pointerId);
+    document.body.classList.add("resizing");
+    const move = ev => setDocW(window.innerWidth - ev.clientX);
+    const up = () => {
+      h.removeEventListener("pointermove", move);
+      h.removeEventListener("pointerup", up);
+      h.removeEventListener("pointercancel", up);
+      document.body.classList.remove("resizing");
+      store(() => localStorage.setItem(DOCW_KEY, parseInt($("wrap").style.getPropertyValue("--docw"), 10)));
+    };
+    h.addEventListener("pointermove", move);
+    h.addEventListener("pointerup", up);
+    h.addEventListener("pointercancel", up);
+  });
+  h.addEventListener("dblclick", () => {
+    store(() => localStorage.removeItem(DOCW_KEY));
+    setDocW(docDefault());
+  });
+  window.addEventListener("resize", () => setDocW(savedDocW() > 0 ? savedDocW() : docDefault()));
+}
+
+/* ---------- start ---------- */
+
+function initSidebar() {
+  setSidebar(narrow() || store(() => localStorage.getItem("ata.sidebar")) === "collapsed", false);
+  $("sbT").onclick = () => setSidebar(!document.body.classList.contains("sb-collapsed"), !narrow());
+  $("railAv").onclick = () => setSidebar(false, !narrow());
+  $("scrim").onclick = () => setSidebar(true, false);
+  $("newChat").onclick = newChat;
+}
+
+initSidebar();
+initDocResize();
+if (!C) {
+  document.body.innerHTML = "<p style='padding:20px'>Missing config.js: run <code>python deploy.py</code> first.</p>";
+} else {
+  renderUsers();
+  signIn(null);
+}
+</script>
+</body>
+</html>

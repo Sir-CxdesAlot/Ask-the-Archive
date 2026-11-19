@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "operations"
+    ],
+    "title": "Scanning and Indexing Procedure",
+    "access_group": "operations"
+  }
+}

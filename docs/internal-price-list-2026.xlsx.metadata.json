@@ -1,0 +1,9 @@
+{
+  "metadataAttributes": {
+    "allowed_groups": [
+      "sales"
+    ],
+    "title": "Internal Price List 2026 - INTERNAL, SALES ONLY",
+    "access_group": "sales"
+  }
+}
