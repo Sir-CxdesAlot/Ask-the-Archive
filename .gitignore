@@ -14,3 +14,6 @@ app/screenshots/*.zip
 
 # editor
 .vscode/
+
+# account-specific console links
+CONSOLE-LINKS.md

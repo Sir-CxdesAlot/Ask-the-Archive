@@ -4,6 +4,9 @@ A permission-aware document assistant for The Document Warehouse (Namibia). Staf
 language and get short answers with citations, drawn only from the documents their role may see.
 All documents are invented sample data; Kalahari Bank and Erongo Coast Clinic are fictional clients.
 
+**New here or judging?** Read [HOW-IT-WORKS.md](HOW-IT-WORKS.md): a plain-English deep dive into every service,
+the request flow, the permission model, the design choices and likely judge questions.
+
 ## Architecture
 
 - **Web UI** (`app/web/index.html`): one static page. Signs in with Cognito and calls the API.
