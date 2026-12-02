@@ -250,7 +250,10 @@ body.resizing iframe { pointer-events: none }
   </div>
 </main>
 <script>
-const C = window.ARCHIVE_CONFIG;
+// No config.js (nothing deployed) means offline demo mode: everything runs in the browser, see the demo section below.
+const DEMO_MODE = !window.ARCHIVE_CONFIG || new URLSearchParams(location.search).has("demo");
+const C = (!DEMO_MODE && window.ARCHIVE_CONFIG)
+  || {users: ["trainee.tomas", "ops.olivia", "sales.sam", "hr.helena", "ceo.chris", "bank.betty", "clinic.carl"]};
 const NOT_FOUND_TEXT = "I couldn't find that in the documents you have access to.";
 const XLSX_LIB = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 const GROUPS = {
@@ -318,7 +321,7 @@ async function signIn(u) {
   closeDoc();
   showEmpty();
   renderChats();
-  if (u) {
+  if (u && !DEMO_MODE) {
     const r = await fetch(`https://cognito-idp.${C.region}.amazonaws.com/`, {
       method: "POST",
       headers: {"Content-Type": "application/x-amz-json-1.1", "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth"},
@@ -331,6 +334,7 @@ async function signIn(u) {
   $("who").innerHTML = u
     ? `Signed in as <b>${esc(u)}</b> · groups: ${esc(GROUPS[u] || "")}`
     : `<b>Visitor</b> (not signed in) · public documents only`;
+  if (DEMO_MODE) $("who").insertAdjacentHTML("beforeend", ` · <b>offline demo</b> (keyword search in your browser, no AWS)`);
   renderUsers();
   $("q").focus();
 }
@@ -429,6 +433,8 @@ function renderAnswer(a, j) {
     : "");
   if (j.mode === "extractive" || j.mode === "keyword") {
     a.insertAdjacentHTML("afterbegin", `<div class="badge">Sorry, I couldn't reach the AI. Here are the source passages.</div>`);
+  } else if (j.mode === "demo") {
+    a.insertAdjacentHTML("afterbegin", `<div class="badge">Offline demo: matching passages from your documents (no AI). Deploy to AWS for written answers.</div>`);
   } else if (j.mode === "ai") {
     a.insertAdjacentHTML("afterbegin", AI_META);
   }
@@ -451,15 +457,19 @@ $("f").onsubmit = async e => {
   scrollDown();
   const a = box.querySelector(".a");
   try {
-    const r = await fetch(C.apiUrl + (idToken ? "/ask" : "/public/ask"), {
-      method: "POST",
-      headers: Object.assign({"content-type": "application/json"}, idToken ? {Authorization: idToken} : {}),
-      body: JSON.stringify({question: q, history: history.slice(-3)}),
-    });
     let j = {};
-    try { j = await r.json(); } catch (_) {}
-    if (!r.ok || typeof j.answer !== "string") {
-      throw new Error(typeof j.error === "string" ? j.error : "Sorry, something went wrong. Please try again.");
+    if (DEMO_MODE) {
+      j = await demoAsk(q, history);
+    } else {
+      const r = await fetch(C.apiUrl + (idToken ? "/ask" : "/public/ask"), {
+        method: "POST",
+        headers: Object.assign({"content-type": "application/json"}, idToken ? {Authorization: idToken} : {}),
+        body: JSON.stringify({question: q, history: history.slice(-3)}),
+      });
+      try { j = await r.json(); } catch (_) {}
+      if (!r.ok || typeof j.answer !== "string") {
+        throw new Error(typeof j.error === "string" ? j.error : "Sorry, something went wrong. Please try again.");
+      }
     }
     a.removeAttribute("aria-label");
     history.push({q, a: j.answer});
@@ -476,6 +486,135 @@ $("f").onsubmit = async e => {
     scrollDown();
   }
 };
+
+/* ---------- offline demo ---------- */
+// A browser-only copy of the Lambda's no-AI fallback (keyword_search in lambda/app.py), used when there is no
+// config.js. It searches demo-index.json (built by make_demo_index.py), filtered by the demo user's groups.
+// Here the filter is only a simulation: on AWS it runs server-side on the verified Cognito token.
+
+const DEMO_GROUPS = {
+  "trainee.tomas": ["all-staff"], "ops.olivia": ["all-staff", "operations"], "sales.sam": ["all-staff", "sales"],
+  "hr.helena": ["all-staff", "hr"], "ceo.chris": ["all-staff", "operations", "sales", "hr", "executive"],
+  "bank.betty": ["client-kalahari-bank"], "clinic.carl": ["client-erongo-clinic"],
+};
+const GROUP_LABELS = [
+  ["public", "Everyone (public)"], ["all-staff", "All staff"], ["operations", "Operations"], ["sales", "Sales"],
+  ["hr", "HR"], ["executive", "Executive"], ["client-kalahari-bank", "Kalahari Bank client files"],
+  ["client-erongo-clinic", "Erongo Coast Clinic client files"],
+];
+const words = s => s.split(/\s+/).filter(Boolean);
+const STOP = new Set(words(`a an the and or of to in on for at by with from is are was were be been do does did i we you
+  your our my me us it its this that these those what which who whom how when where why can could should would will may
+  must have has had not no any there their they them as if so than then about into get got per much many`));
+const KW_STOP = new Set([...STOP, ...words(`company companies document documents doc file files tell know need please
+  our us there here also just like want would one way new before take make use used happen happens someone anyone go
+  goes going gone went off now case event`)]);
+const KW_SYN = {
+  photograph: "photo", picture: "photo", storage: "store", stored: "store", cost: "price", charge: "price",
+  fee: "price", pricing: "price", destruction: "destroy", destroyed: "destroy", shred: "destroy", start: "onboard",
+  onboarding: "onboard", begin: "onboard", kept: "keep", retain: "keep", retention: "keep", resolution: "dpi",
+  permission: "authority", authorised: "authority", authorized: "authority",
+  earn: "salary", paid: "salary", pay: "salary", wage: "salary", income: "salary",
+};
+const KW_MIN_SCORE = 2.0, KW_MIN_COVERAGE = 0.51;
+
+function stem(w) {
+  if (KW_SYN[w]) return KW_SYN[w];
+  for (const [suf, rep, n] of [["ies", "y", 5], ["ing", "", 6], ["ly", "", 6], ["ed", "", 5], ["es", "", 5], ["s", "", 4]]) {
+    if (w.endsWith(suf) && w.length >= n) {
+      w = w.slice(0, -suf.length) + rep;
+      if ((suf === "ing" || suf === "ed") && w.length > 3 && w.at(-1) === w.at(-2)) w = w.slice(0, -1);
+      break;
+    }
+  }
+  return KW_SYN[w] || w;
+}
+const terms = t => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !KW_STOP.has(w) && w.length > 1).map(stem);
+const coverage = (qt, text) => { const p = new Set(terms(text)); return qt.filter(w => p.has(w)).length / qt.length; };
+
+function passages(text) {
+  const out = [];
+  let heading = "";
+  for (const line of text.split("\n")) {
+    let s = line.trim();
+    if (s.startsWith("|") && /^\|[\s:|-]+\|?$/.test(s)) { if (out.length && out.at(-1)[2]) out.pop(); continue; }
+    if (!s || s.startsWith("---") || s.startsWith("_Sample data")) continue;
+    if (s.startsWith("#")) { heading = s.replace(/^#+/, "").trim(); continue; }
+    const row = s.startsWith("|");
+    if (row) s = s.replace(/^\||\|$/g, "").split("|").map(c => c.trim()).filter(Boolean).join(": ");
+    out.push([heading, s.replace(/^[-* ]+|[-* ]+$/g, "").replaceAll("**", ""), row]);
+  }
+  return out.map(([h, p]) => [h, p]);
+}
+
+// BM25 over passages of the allowed docs. Returns up to 2 [{doc, best passages, score}], best first.
+function keywordSearch(question, docs) {
+  const q = [...new Set(terms(question))];
+  if (!q.length) return [];
+  const items = [];
+  for (const d of docs) {
+    const tt = terms(d.title);
+    for (const [h, p] of passages(d.text)) items.push({d, p, t: terms(p).concat(terms(h), tt)});
+  }
+  if (!items.length) return [];
+  const n = items.length, avg = items.reduce((s, x) => s + x.t.length, 0) / n, k1 = 1.2, b = 0.75;
+  const idf = Object.fromEntries(q.map(w => {
+    const df = items.filter(x => x.t.includes(w)).length;
+    return [w, Math.log(1 + (n - df + 0.5) / (df + 0.5))];
+  }));
+  const scored = [];
+  for (const x of items) {
+    let s = 0;
+    for (const w of q) {
+      const tf = x.t.filter(y => y === w).length;
+      if (tf) s += idf[w] * tf * (k1 + 1) / (tf + k1 * (1 - b + b * x.t.length / avg));
+    }
+    if (s > 0) scored.push({s, d: x.d, p: x.p});
+  }
+  scored.sort((a, c) => c.s - a.s);
+  const out = [];
+  for (const {s, d} of scored) {
+    if (out.some(o => o.d === d)) continue;
+    if (s < KW_MIN_SCORE || coverage(q, d.text + " " + d.title) < KW_MIN_COVERAGE) continue;
+    if (out.length && s < 0.75 * out[0].s) break;
+    out.push({d, s, best: scored.filter(y => y.d === d && y.s >= 0.5 * s).slice(0, 3).map(y => y.p)});
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
+// "Which documents can I see?" (a simpler version of _is_catalog in lambda/app.py).
+const CATALOG_RX = /^(what|which|show|list|give)\b.*\b(documents?|docs?|files?|records?)\b.*\b(i|me|my|access|see)\b|\bdocuments? (can|do) i (see|access|have)\b/;
+
+let demoDocs = null;
+async function demoAsk(q, history) {
+  demoDocs ||= (await (await fetch("demo-index.json")).json()).docs;
+  const groups = ["public"].concat(current ? DEMO_GROUPS[current] || [] : []);
+  const allowed = demoDocs.filter(d => groups.includes(d.group));  // filter before searching, as the Lambda does
+  const cite = (d, n, snippet) => ({n, title: d.title, key: d.key, group: d.group, url: "../../docs/" + d.key, snippet});
+  const qn = q.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim();
+  if (CATALOG_RX.test(qn)) {
+    const lines = [], citations = [];
+    for (const [g, label] of GROUP_LABELS) {
+      const ds = allowed.filter(d => d.group === g).sort((a, c) => a.title.localeCompare(c.title));
+      if (!ds.length) continue;
+      lines.push(`**${label}**`);
+      for (const d of ds) { citations.push(cite(d, citations.length + 1, "")); lines.push(`- ${d.title} [${citations.length}]`); }
+      lines.push("");
+    }
+    const intro = current ? `Here are the ${citations.length} documents you can access:`
+      : "You're not signed in, so you can see the public documents below. Sign in to see the documents for your role.";
+    return {answer: intro + "\n\n" + lines.join("\n"), citations, mode: "catalog"};
+  }
+  let hits = keywordSearch(q, allowed);
+  if (!hits.length && history.length) hits = keywordSearch(history.at(-1).q + " " + q, allowed);
+  if (!hits.length) return {answer: NOT_FOUND_TEXT, citations: [], mode: "demo"};
+  return {
+    answer: hits.map((h, i) => `From [${i + 1}] ${h.d.title}: ${h.best.join(" ")}`).join("\n\n"),
+    citations: hits.map((h, i) => cite(h.d, i + 1, h.best.join(" ").slice(0, 300))),
+    mode: "demo",
+  };
+}
 
 /* ---------- source panel ---------- */
 
@@ -600,12 +739,8 @@ function initSidebar() {
 
 initSidebar();
 initDocResize();
-if (!C) {
-  document.body.innerHTML = "<p style='padding:20px'>Missing config.js: run <code>python deploy.py</code> first.</p>";
-} else {
-  renderUsers();
-  signIn(null);
-}
+renderUsers();
+signIn(null);
 </script>
 </body>
 </html>
