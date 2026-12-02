@@ -35,10 +35,10 @@ done
 
 echo "##### IAM roles"
 for r in ask-archive-kb-role ask-archive-kb-role-eu-west-1 ask-archive-lambda-role ask-archive-lambda-role-eu-west-1; do
-  for pol in $(aws iam list-role-policies --role-name "$r" $P --query PolicyNames --output text 2>/dev/null); do
+  for pol in $(aws iam list-role-policies --role-name "$r" $P --query PolicyNames --output text | tr -d ""); do
     run aws iam delete-role-policy --role-name "$r" --policy-name "$pol" $P
   done
-  for arn in $(aws iam list-attached-role-policies --role-name "$r" $P --query "AttachedPolicies[].PolicyArn" --output text 2>/dev/null); do
+  for arn in $(aws iam list-attached-role-policies --role-name "$r" $P --query "AttachedPolicies[].PolicyArn" --output text | tr -d ""); do
     run aws iam detach-role-policy --role-name "$r" --policy-arn "$arn" $P
   done
   run aws iam delete-role --role-name "$r" $P
