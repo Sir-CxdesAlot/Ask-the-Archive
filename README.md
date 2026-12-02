@@ -1,13 +1,36 @@
 # Ask the Archive
 
-A permission-aware document assistant for The Document Warehouse (Namibia). Staff and clients ask questions in plain
-language and get short answers with citations, drawn only from the documents their role may see.
+**🥈 2nd place at The Innovation Challenge 2026**, a 30-hour hackathon in Windhoek, Namibia, hosted by
+The Document Warehouse and AWS User Group Windhoek (19 to 20 November 2026). Built by team **De' Coders**.
+
+Ask the Archive is a permission-aware document assistant for The Document Warehouse. Staff and clients ask questions in
+plain language and get short answers with citations, drawn only from the documents their role may see.
 All documents are invented sample data; Kalahari Bank and Erongo Coast Clinic are fictional clients.
+
+## The challenge
+
+All teams got the same brief, revealed when the clock started: *build an AI assistant for a collection of documents.*
+It had to do three things:
+
+| Goal | How Ask the Archive meets it |
+|---|---|
+| **Plain language:** answers read like a colleague's reply, not search results | Amazon Nova 2 Lite writes a short answer from the matching passages |
+| **Linked to sources:** every answer points back to the documents it came from | Each fact carries a `[n]` citation that opens the original PDF, spreadsheet or text file |
+| **Respects access:** people only see what they're allowed to see | The user's groups become a search filter *before* any AI runs, so the model never reads a document the user may not see |
+
+Solutions had to run on AWS, were tested on a question set and judged on a working demo. The judging criteria were
+problem framing, a tangible solution, smart use of technology, teamwork and presentation.
+
+Our core idea was **permissions first, AI second**. Most chatbots are handed every document and asked to keep the
+secrets, and they can be talked out of it. Here the filter runs before the search, so there is nothing to leak.
+"Not allowed" and "doesn't exist" also get the same reply.
+
+**Results:** 11 AWS services and no servers to manage. 131 of 131 checks passed on 59 test questions run against the
+live system, with 0 permission leaks, across 24 documents and 8 permission groups. Data stayed in the EU (Stockholm).
 
 **New here or judging?** Read [HOW-IT-WORKS.md](HOW-IT-WORKS.md): a plain-English deep dive into every service,
 the request flow, the permission model, the design choices and likely judge questions.
-The pitch deck is in [pitch/](pitch/). Built in 30 hours at The Innovation Challenge (Windhoek, November 2026),
-where it placed 2nd.
+The pitch deck we presented is in [pitch/](pitch/).
 
 ![Ask the Archive answering a question with a citation](app/screenshots/demo/03-step2-citation.png)
 
