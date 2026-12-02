@@ -844,7 +844,7 @@ Speed of iteration during a 30-hour hackathon. Production hosting would be S3 + 
 
 ## 14. Links
 
-**Project:** GitHub repository — <https://github.com/Sir-CxdesAlot/Ask-the-Arxhive>
+**Project:** GitHub repository — <https://github.com/Sir-CxdesAlot/Ask-the-Archive>
 
 **AWS services used**
 
